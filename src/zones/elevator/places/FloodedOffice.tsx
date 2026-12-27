@@ -4,11 +4,11 @@ import { BufferAttribute, BufferGeometry, Color, DoubleSide, type Group, MathUti
 import type { Model } from '../../../core/Model';
 import { Sign, Solid } from '../../../core/Solid';
 import { useDisposable } from '../../../core/useDisposable';
-import { armAngle, type ArmPose, Octopus } from '../creatures/Octopus';
-import type { Arm } from '../creatures/tentacle';
+import { armAngle, type ArmPose, Octopus } from '../../../creatures/Octopus';
+import type { Arm } from '../../../creatures/tentacle';
 import type { Floor, Job, Person } from '../floors';
 import { Inhabitant } from '../Inhabitant';
-import { dice } from '../random';
+import { dice } from '../../../core/random';
 import { Ground, Motes, Rising, terrain } from '../scenery';
 
 export const LAMP = [0, 3.4, -5.2] as const;

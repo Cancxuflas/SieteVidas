@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { type ReactNode, useMemo, useRef } from 'react';
 import { type BufferGeometry, Color, type Group, MathUtils } from 'three';
-import { dice } from '../random';
+import { dice } from '../core/random';
 import {
   EYES_AT,
   FIST,

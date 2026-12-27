@@ -20,14 +20,15 @@ const side = new Vector3();
 const up = new Vector3();
 const UP = new Vector3(0, 1, 0);
 
-/** Todos los brazos de un pulpo en una sola malla, que se recalcula en cada fotograma. */
+/** Varios brazos sin huesos en una sola malla, que se recalcula en cada fotograma. */
 export class Tentacles {
   readonly geometry = new BufferGeometry();
   private readonly position: BufferAttribute;
   private readonly normal: BufferAttribute;
   private readonly spine = Array.from({ length: RINGS + 1 }, () => new Vector3());
 
-  constructor(readonly arms: readonly Arm[]) {
+  /** `plain` los deja lisos, sin ventosas. */
+  constructor(readonly arms: readonly Arm[], plain = false) {
     const count = arms.length * (RINGS + 1) * (SIDES + 1);
     this.position = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
     this.normal = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
@@ -42,7 +43,7 @@ export class Tentacles {
       for (let ring = 0; ring <= RINGS; ring++) {
         for (let s = 0; s <= SIDES; s++, v++) {
           // Las ventosas van por debajo, en dos filas.
-          const below = Math.cos((s / SIDES) * Math.PI * 2) < -0.35;
+          const below = !plain && Math.cos((s / SIDES) * Math.PI * 2) < -0.35;
           const color = below ? (ring % 2 === 0 ? sucker : under) : skin;
           colors.set([color.r, color.g, color.b], v * 3);
           if (ring < RINGS && s < SIDES) {

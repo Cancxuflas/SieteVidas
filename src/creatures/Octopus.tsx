@@ -1,10 +1,10 @@
 import { useFrame } from '@react-three/fiber';
 import { type ReactNode, useMemo, useRef } from 'react';
 import { Color, DoubleSide, type Group, Vector3 } from 'three';
-import { ball, blend, egg, limb, type Shape } from '../../../core/sculpt';
-import { useDisposable } from '../../../core/useDisposable';
-import type { V } from '../../../core/vec';
-import { dice } from '../random';
+import { ball, blend, egg, limb, type Shape } from '../core/sculpt';
+import { useDisposable } from '../core/useDisposable';
+import type { V } from '../core/vec';
+import { dice } from '../core/random';
 import { carve, clay, mirrored, type Paint, shared, union } from './clay';
 import { type Arm, Tentacles } from './tentacle';
 

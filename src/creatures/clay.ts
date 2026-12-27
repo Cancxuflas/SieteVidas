@@ -1,6 +1,6 @@
 import { BufferAttribute, type BufferGeometry, Color } from 'three';
-import { blend, mesh, type Shape } from '../../../core/sculpt';
-import type { V } from '../../../core/vec';
+import { blend, mesh, type Shape } from '../core/sculpt';
+import type { V } from '../core/vec';
 
 /** Resta una forma a otra, con el borde fundido. */
 export const carve = (d: number, tool: number, k: number) => -blend(-d, tool, k);
@@ -51,7 +51,7 @@ export function shared(key: string, make: () => BufferGeometry): BufferGeometry 
   return geometry;
 }
 
-/** Al salir del ascensor se libera todo lo esculpido. */
+/** Al salir de una zona se libera todo lo esculpido. */
 export function clearShelf() {
   for (const geometry of shelf.values()) geometry.dispose();
   shelf.clear();

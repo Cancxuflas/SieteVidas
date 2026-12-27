@@ -1,6 +1,6 @@
 import { Color } from 'three';
-import { ball, blend, egg, limb, type Shape } from '../../../core/sculpt';
-import type { V } from '../../../core/vec';
+import { ball, blend, egg, limb, type Shape } from '../core/sculpt';
+import type { V } from '../core/vec';
 import { carve, clay, mirrored, type Paint, shared, union } from './clay';
 
 /*

@@ -3,10 +3,10 @@ import { type ReactNode, useMemo, useRef } from 'react';
 import { Color, type Group, LatheGeometry, MathUtils, Vector2 } from 'three';
 import type { Model } from '../../../core/Model';
 import { Solid } from '../../../core/Solid';
-import { Orc, type OrcBones, type OrcPose, sit, stand } from '../creatures/Orc';
+import { Orc, type OrcBones, type OrcPose, sit, stand } from '../../../creatures/Orc';
 import type { Floor, Job, Person } from '../floors';
 import { Inhabitant } from '../Inhabitant';
-import { dice } from '../random';
+import { dice } from '../../../core/random';
 import { Ground, Motes, Rising, scatter, terrain } from '../scenery';
 
 /** Dónde está la hoguera, que es la luz del sitio. */

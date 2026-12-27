@@ -4,10 +4,10 @@ import { AdditiveBlending, BufferAttribute, Color, ConeGeometry, DoubleSide, typ
 import type { Model } from '../../../core/Model';
 import { Sign, Solid } from '../../../core/Solid';
 import { useDisposable } from '../../../core/useDisposable';
-import { Snail } from '../creatures/Snail';
+import { Snail } from '../../../creatures/Snail';
 import type { Floor, Job, Person } from '../floors';
 import { Inhabitant } from '../Inhabitant';
-import { dice } from '../random';
+import { dice } from '../../../core/random';
 import { Ground, Motes, Rising, scatter, terrain } from '../scenery';
 
 export const GLOW = [0.4, 2.3, -5] as const;

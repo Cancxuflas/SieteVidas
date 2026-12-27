@@ -15,7 +15,7 @@ import {
 } from 'three';
 import { useDisposable } from '../../core/useDisposable';
 import type { Mood } from './floors';
-import { dice } from './random';
+import { dice } from '../../core/random';
 
 /** Suelo ondulado: `height` y `color` dependen del punto, en metros. */
 export function terrain(

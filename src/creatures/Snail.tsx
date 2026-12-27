@@ -1,9 +1,9 @@
 import { useFrame } from '@react-three/fiber';
 import { type ReactNode, useMemo, useRef } from 'react';
 import { type BufferGeometry, Color, type Group, type Mesh } from 'three';
-import { ball, blend, egg, limb, type Shape } from '../../../core/sculpt';
-import type { V } from '../../../core/vec';
-import { dice } from '../random';
+import { ball, blend, egg, limb, type Shape } from '../core/sculpt';
+import type { V } from '../core/vec';
+import { dice } from '../core/random';
 import { carve, clay, mirrored, type Paint, shared, union } from './clay';
 
 /** Caracol de tres metros de largo con el pie en el suelo, mirando hacia +z. */

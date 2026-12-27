@@ -2,7 +2,7 @@ import { Color, EdgesGeometry, BoxGeometry, ConeGeometry } from 'three';
 import type { Model } from '../../../core/Model';
 import { Sign, Solid } from '../../../core/Solid';
 import { useDisposable } from '../../../core/useDisposable';
-import { Octopus } from '../creatures/Octopus';
+import { Octopus } from '../../../creatures/Octopus';
 import type { Floor } from '../floors';
 import { Inhabitant } from '../Inhabitant';
 import { Ground, terrain } from '../scenery';

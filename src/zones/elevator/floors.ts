@@ -1,4 +1,4 @@
-import { dice } from './random';
+import { dice } from '../../core/random';
 
 export const LAST_FLOOR = 9999;
 
