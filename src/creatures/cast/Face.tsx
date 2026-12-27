@@ -4,7 +4,7 @@ import { BufferAttribute, BufferGeometry, Color, DoubleSide, type Group, MathUti
 import { reducedMotion } from '../../core/motion';
 import { useDisposable } from '../../core/useDisposable';
 import type { Vec3 } from '../../core/Model';
-import type { Mood } from './cases';
+import type { Mood } from './types';
 
 export interface FaceSpec {
   /** Punto entre los dos ojos, sobre la superficie del cuerpo. */
@@ -50,6 +50,7 @@ const GESTURES: Record<Mood, Gesture> = {
   pena: { lid: -0.28, frown: -0.42, lift: 0.25, smile: -0.75, open: 0.03, wide: 0.72, pupil: 1.12 },
   nervios: { lid: -0.85, frown: -0.3, lift: 0.4, smile: -0.2, open: 0.08, wide: 1.1, pupil: 0.7 },
   alegria: { lid: -0.7, frown: -0.12, lift: 0.4, smile: 1.15, open: 0.4, wide: 1.1, pupil: 1.1 },
+  sueno: { lid: 0.88, frown: -0.12, lift: 0.1, smile: 0.5, open: 0.16, wide: 0.5, pupil: 1 },
   sorpresa: { lid: -1.15, frown: -0.1, lift: 0.95, smile: 0, open: 0.95, wide: 0.5, pupil: 0.72 },
 };
 const COLUMNS = 16;

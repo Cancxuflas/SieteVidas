@@ -1,5 +1,7 @@
 import { audioOutput } from '../../engine/audio';
-import { CAST, type Mood, type Who } from './cases';
+import type { Figure, Mood } from './types';
+
+type Who = Figure | 'secretario';
 
 /** Tono de cada cual, en hercios, y timbre. Lo grande habla grave y lo pequeño, agudo. */
 const VOICES: Record<Who, readonly [pitch: number, type: OscillatorType]> = {
@@ -27,8 +29,11 @@ const VOICES: Record<Who, readonly [pitch: number, type: OscillatorType]> = {
   queso: [175, 'sawtooth'],
   raton: [620, 'triangle'],
   telescopio: [200, 'square'],
+  lunes: [110, 'triangle'],
+  fantasma: [270, 'sine'],
+  lupa: [330, 'triangle'],
 };
-const LIFT: Record<Mood, number> = { normal: 1, enfado: 1.12, pena: 0.86, nervios: 1.2, alegria: 1.16, sorpresa: 1.34 };
+const LIFT: Record<Mood, number> = { normal: 1, enfado: 1.12, pena: 0.86, nervios: 1.2, alegria: 1.16, sorpresa: 1.34, sueno: 0.7 };
 const LOUD: Record<OscillatorType, number> = { sine: 0.07, triangle: 0.06, square: 0.018, sawtooth: 0.02, custom: 0 };
 
 function syllable(audio: AudioContext, out: AudioNode, pitch: number, type: OscillatorType, start: number, length: number, gain: number) {
@@ -72,7 +77,7 @@ export function babble(who: Who, text: string, mood: Mood): () => void {
   };
 }
 
-const CROWD = (Object.keys(CAST) as Who[]).filter((who) => who !== 'secretario');
+const CROWD = (Object.keys(VOICES) as Who[]).filter((who) => who !== 'secretario');
 /** El público murmurando; devuelve cómo callarlo. */
 export function murmur(): () => void {
   const timer = setInterval(() => {

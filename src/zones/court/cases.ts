@@ -1,4 +1,4 @@
-export type Mood = 'normal' | 'enfado' | 'pena' | 'nervios' | 'alegria' | 'sorpresa';
+import type { Mood } from '../../creatures/cast/types';
 
 /** Quién es quién. El secretario es de la casa; los demás, de su caso. */
 export const CAST = {

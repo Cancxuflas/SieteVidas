@@ -2,9 +2,9 @@ import { Color, SphereGeometry, TorusGeometry } from 'three';
 import { build, type Model, type Vec3 } from '../../core/Model';
 import { ball, blend, egg, limb, type Shape } from '../../core/sculpt';
 import type { V } from '../../core/vec';
-import { carve, clay, mirrored, type Paint, shared, union } from '../../creatures/clay';
-import type { Who } from './cases';
+import { carve, clay, mirrored, type Paint, shared, union } from '../clay';
 import type { FaceSpec } from './Face';
+import type { Figure } from './types';
 
 /** Una pieza del cuerpo: geometría con su color en los vértices y cómo le da la luz. */
 export interface Part {
@@ -45,9 +45,9 @@ const block = ([x, y, z]: V, [a, b, c]: V, r: number): Shape => (p) => {
   const dz = Math.abs(p[2] - z) - c + r;
   return Math.hypot(Math.max(dx, 0), Math.max(dy, 0), Math.max(dz, 0)) + Math.min(0, Math.max(dx, dy, dz)) - r;
 };
-const solid = (key: string, paint: (m: Model) => void, rest: Omit<Part, 'make'> = {}): Part => ({ make: () => shared(`juzgado-${key}`, () => build(paint)), ...rest });
+const solid = (key: string, paint: (m: Model) => void, rest: Omit<Part, 'make'> = {}): Part => ({ make: () => shared(`figura-${key}`, () => build(paint)), ...rest });
 const sculpted = (key: string, shape: Shape, min: V, max: V, cell: number, paint: Paint | string, rest: Omit<Part, 'make'> = {}, depth = 0.08): Part => ({
-  make: () => shared(`juzgado-${key}`, () => clay(shape, min, max, cell, paint, depth)),
+  make: () => shared(`figura-${key}`, () => clay(shape, min, max, cell, paint, depth)),
   ...rest,
 });
 const ring = (m: Model, radius: number, thick: number, at: Vec3, color: string, turn?: Vec3, arc = Math.PI * 2) => m.add(new TorusGeometry(radius, thick, 14, 40, arc), color, at, turn);
@@ -220,9 +220,18 @@ const canopy = (m: Model) => {
   }
 };
 
+const sheet: Shape = (p) => {
+  const a = Math.atan2(p[2], p[0]);
+  const low = clamp((0.75 - p[1]) / 0.7);
+  // La sábana cae en pliegues que se abren hacia abajo.
+  const folds = Math.cos(a * 7) * 0.055 * low;
+  const body = limb([0, 1.12, 0], [0, 0.2, 0], 0.4, 0.5)(p) - folds;
+  return carve(Math.max(body, 0.14 + Math.cos(a * 7) * 0.05 - p[1]), limb([0, 0.55, 0], [0, -0.3, 0], 0.32, 0.46)(p), 0.03);
+};
+
 const LEGS = { color: '#33272b', shoe: '#5a3b2e' };
 
-export const LOOKS: Record<Exclude<Who, 'secretario'>, Look> = {
+export const LOOKS: Record<Figure, Look> = {
   tostadora: {
     tall: 1.3,
     parts: [
@@ -479,7 +488,7 @@ export const LOOKS: Record<Exclude<Who, 'secretario'>, Look> = {
     tall: 1.55,
     floats: true,
     parts: [sculpted('nube', cloud, [-0.9, 0.24, -0.46], [0.9, 1.5, 0.46], 0.038, ([, y]) => tint.copy(hue('#aebfdc')).lerp(hue('#ffffff'), clamp((y - 0.4) / 0.5)), { rough: 0.95 }, 0.14)],
-    face: { at: [0, 0.88, 0.32], eye: 0.11, gap: 0.155, drop: 0.24, mouth: 0.15, bend: 0.3, lid: '#d6e0f0', brow: '#7f95b8' },
+    face: { at: [0, 0.88, 0.35], eye: 0.11, gap: 0.155, drop: 0.24, mouth: 0.15, bend: 0.3, tilt: -0.18, lid: '#d6e0f0', brow: '#7f95b8' },
     arms: { at: [-0.6, 0.58, 0.06], color: '#c3d0e6' },
   },
   paraguas: {
@@ -564,6 +573,49 @@ export const LOOKS: Record<Exclude<Who, 'secretario'>, Look> = {
     face: { at: [0, 1.255, 0.475], eye: 0.2, gap: 0, drop: 0.515, mouth: 0.11, tilt: 0, lid: '#d9a850', brow: '#6a3a20' },
     arms: { at: [-0.17, 0.74, 0.1], color: '#8a5a30' },
   },
+  lunes: {
+    tall: 1.4,
+    parts: [
+      solid('lunes', (m) => {
+        for (let i = 0; i < 4; i++) m.box([0.92, 1, 0.03], [i * 0.012, 0.3 - i * 0.012, -0.03 * i], i ? '#e8dfca' : '#fffaf0', undefined, 0.012);
+        m.box([0.96, 0.27, 0.16], [0, 1.08, -0.03], '#c4473a', undefined, 0.04);
+        for (const x of [-0.28, 0.28]) m.add(new TorusGeometry(0.07, 0.02, 10, 24), '#cfd3da', [x, 1.35, 0], [0, Math.PI / 2, 0]);
+        // La esquina de la hoja se levanta.
+        m.box([0.2, 0.2, 0.012], [0.36, 0.3, 0.03], '#f0e6d0', [0.5, 0, 0.78], 0.004);
+      }, { rough: 0.85 }),
+    ],
+    face: { at: [0, 0.82, 0.02], eye: 0.11, gap: 0.15, drop: 0.26, mouth: 0.16, lid: '#d9cdb4' },
+    arms: { at: [-0.46, 0.66, 0], color: '#c4473a' },
+    legs: { x: 0.22, y: 0.3, ...LEGS },
+  },
+  fantasma: {
+    tall: 1.62,
+    floats: true,
+    parts: [sculpted('fantasma', sheet, [-0.68, 0.02, -0.68], [0.68, 1.6, 0.68], 0.036, ([, y]) => tint.copy(hue('#a9b8e6')).lerp(hue('#ffffff'), clamp((y - 0.2) / 0.7)), { rough: 0.6, clear: 0.86 })],
+    face: { at: [0, 1.14, 0.395], eye: 0.105, gap: 0.135, drop: 0.24, mouth: 0.13, bend: 1.1, tilt: -0.34, lid: '#d3dcf4', brow: '#7a86b4' },
+    arms: { at: [-0.4, 0.84, 0.05], color: '#e8edfb', hand: '#ffffff' },
+  },
+  lupa: {
+    tall: 1.85,
+    parts: [
+      solid('lupa', (m) => {
+        ring(m, 0.44, 0.065, [0, 1.12, 0], '#d9a43c');
+        m.cylinder(0.44, 0.05, [0, 1.12, -0.03], '#d5ecf5', 0.44, 48, [Math.PI / 2, 0, 0]);
+        m.cylinder(0.05, 0.14, [0, 0.55, 0], '#d9a43c', 0.05, 20);
+        m.cylinder(0.075, 0.42, [0, 0.16, 0], '#6a3a2a', 0.095, 24);
+      }, { rough: 0.22 }),
+      solid('lupa-gorro', (m) => {
+        // Gorra de detective, con visera delante y detrás.
+        m.add(new SphereGeometry(0.34, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.72, 0.9), '#a8784a', [0, 1.5, 0]);
+        for (const s of [-1, 1]) m.add(new SphereGeometry(0.26, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.16, 0.75), '#8a5c36', [0, 1.5, s * 0.25], [s * 0.18, 0, 0]);
+        for (const s of [-1, 1]) m.box([0.05, 0.02, 0.5], [s * 0.12, 1.7, -0.02], '#8a5c36', [0, 0, -s * 0.3], 0.008);
+        m.ball(0.045, [0, 1.75, 0], '#c4473a');
+      }, { rough: 0.9 }),
+    ],
+    face: { at: [0, 1.2, 0.02], eye: 0.19, gap: 0, drop: 0.3, mouth: 0.13, lid: '#c2dfea', brow: '#6a3a2a' },
+    arms: { at: [-0.09, 0.5, 0.02], color: '#6a3a2a' },
+    legs: { x: 0.12, y: 0.2, ...LEGS },
+  },
 };
 
-export const piecesOf = (who: Exclude<Who, 'secretario'>): readonly (() => unknown)[] => LOOKS[who].parts.map(({ make }) => make);
+export const piecesOf = (who: Figure): readonly (() => unknown)[] => LOOKS[who].parts.map(({ make }) => make);

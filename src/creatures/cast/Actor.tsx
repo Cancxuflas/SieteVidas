@@ -3,10 +3,10 @@ import { type ReactNode, useMemo, useRef } from 'react';
 import { type Group, MathUtils, Vector3 } from 'three';
 import { reducedMotion } from '../../core/motion';
 import { useDisposable } from '../../core/useDisposable';
-import { type Arm, Tentacles } from '../../creatures/tentacle';
-import type { Mood, Who } from './cases';
+import { type Arm, Tentacles } from '../tentacle';
 import { type Expression, Face } from './Face';
 import { LOOKS, type Look } from './looks';
+import type { Figure, Mood } from './types';
 
 /** Manos de cada gesto, como distancia al hombro: hacia fuera, arriba y adelante. */
 const HANDS: Record<Mood, readonly [out: number, up: number, front: number]> = {
@@ -15,6 +15,7 @@ const HANDS: Record<Mood, readonly [out: number, up: number, front: number]> = {
   pena: [0.02, -0.42, 0.2],
   nervios: [-0.2, -0.12, 0.42],
   alegria: [0.42, 0.34, 0.1],
+  sueno: [0.04, -0.44, 0.12],
   sorpresa: [0.36, 0.1, 0.2],
 };
 
@@ -96,13 +97,13 @@ function Legs({ x, y, color, shoe }: NonNullable<Look['legs']>) {
 }
 
 interface Props {
-  who: Exclude<Who, 'secretario'>;
+  who: Figure;
   acting: { current: Acting };
   seed: number;
   children?: ReactNode;
 }
 
-/** Una parte o un testigo: cuerpo, cara y brazos, con el carácter de cada momento. */
+/** Un personaje entero: cuerpo, cara y brazos, con el carácter de cada momento. */
 export function Actor({ who, acting, seed, children }: Props) {
   const look = LOOKS[who];
   const root = useRef<Group>(null);

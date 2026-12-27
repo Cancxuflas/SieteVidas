@@ -1,4 +1,3 @@
-import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -11,17 +10,19 @@ import { useStage } from '../../core/stage';
 import { clearShelf } from '../../creatures/clay';
 import { armAngle, Octopus, OCTOPUS_PIECES, type ArmPose } from '../../creatures/Octopus';
 import { useTour } from '../../tour/store';
-import { Actor, type Acting } from './Actor';
-import { type Case, CAST, type Item, type Mood, type Who } from './cases';
-import { Confetti } from './Confetti';
+import { Actor, type Acting } from '../../creatures/cast/Actor';
+import { Bubble } from '../../creatures/cast/Bubble';
+import { LOOKS, piecesOf } from '../../creatures/cast/looks';
+import type { Mood } from '../../creatures/cast/types';
+import { babble, murmur, speechTime } from '../../creatures/cast/voice';
+import { type Case, CAST, type Item, type Who } from './cases';
+import { Confetti } from '../../creatures/Confetti';
 import { Crowd } from './Crowd';
 import { EXHIBITS } from './exhibits';
 import { CLERK, GAVEL, headOf, itemAt, SPOTS, spotOf } from './layout';
-import { LOOKS, piecesOf } from './looks';
 import { Room } from './Room';
 import { face, hammer, highlight, next, show, useCourt } from './store';
 import { line } from './trial';
-import { babble, murmur, speechTime } from './voice';
 import { View } from './View';
 
 /** Quién habla ahora, con qué ánimo y hasta cuándo mueve la boca. */
@@ -63,21 +64,14 @@ function moodOf(who: Who, seat: number): Mood {
 }
 
 /** En la visita guiada el cuadro de diálogo está oculto: lo que se dice sale en un bocadillo. */
-function Bubble({ who, tall }: { who: Who; tall: number }) {
+function Said({ who, tall }: { who: Who; tall: number }) {
   const touring = useTour(({ step }) => step !== null);
   const text = useCourt(({ trial }) => {
     const current = trial && line(trial);
     return current?.who === who ? current.text : null;
   });
   if (!touring || !text) return null;
-  return (
-    <Html position={[0, tall, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
-      <div className="tag says trial" aria-hidden="true">
-        <strong>{CAST[who].name}</strong>
-        {text}
-      </div>
-    </Html>
-  );
+  return <Bubble name={CAST[who].name} text={text} tall={tall} />;
 }
 
 const spot = new Vector3();
@@ -110,7 +104,7 @@ function Seat({ who, seat, file }: { who: Exclude<Who, 'secretario'>; seat: numb
       >
         <Actor who={who} acting={acting} seed={seat + 1} />
       </Hotspot>
-      <Bubble who={who} tall={LOOKS[who].tall + 0.12} />
+      <Said who={who} tall={LOOKS[who].tall + 0.12} />
     </group>
   );
 }
@@ -152,7 +146,7 @@ function Clerk() {
           <Solid paint={specs} />
         </Octopus>
       </group>
-      <Bubble who="secretario" tall={1.2} />
+      <Said who="secretario" tall={1.2} />
     </group>
   );
 }
@@ -299,6 +293,12 @@ function useCast(): Case | null {
   return ready === staged ? ready : null;
 }
 
+/** Papelillos cuando se hace justicia. */
+function Celebration() {
+  const fair = useCourt(({ trial }) => trial?.verdict?.grade === 'justa');
+  return <Confetti on={fair} />;
+}
+
 export default function CourtScene() {
   const quality = useStage((state) => state.quality);
   const pointing = useCourt((state) => state.highlighted !== null);
@@ -322,7 +322,7 @@ export default function CourtScene() {
       {file?.people.map((who, seat) => who !== 'secretario' && <Seat key={`${file.id}/${who}`} who={who} seat={seat} file={file} />)}
       {file?.items.map((item, i) => <Exhibit key={item.id} item={item} i={i} />)}
       <Gavel />
-      <Confetti />
+      <Celebration />
       <Speech />
       <View />
       <EffectComposer multisampling={quality === 0 ? 0 : 4}>

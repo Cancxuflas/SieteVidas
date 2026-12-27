@@ -1,17 +1,16 @@
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { Color, DoubleSide, type InstancedMesh, Object3D } from 'three';
-import { reducedMotion } from '../../core/motion';
-import { dice } from '../../core/random';
-import { useCourt } from './store';
+import { reducedMotion } from '../core/motion';
+import { dice } from '../core/random';
 
 const COUNT = 150;
 const COLORS = ['#e0584a', '#f0b94e', '#5fb0a0', '#5a8fd0', '#e88ab0', '#fffaf0'].map((color) => new Color(color));
 const LASTS = 6;
 const bit = new Object3D();
 
-/** Papelillos cuando se hace justicia. Con movimiento reducido no caen. */
-export function Confetti() {
+/** Lluvia de papelillos al activarse. Con movimiento reducido no caen. */
+export function Confetti({ on: wanted }: { on: boolean }) {
   const mesh = useRef<InstancedMesh>(null);
   const start = useRef<number | null>(null);
   const bits = useMemo(() => {
@@ -19,8 +18,7 @@ export function Confetti() {
     return Array.from({ length: COUNT }, () => ({ x: roll.between(-3.6, 3.6), z: roll.between(-3, 1.6), late: roll.between(0, 1.6), fall: roll.between(1.1, 1.9), spin: roll.between(2, 6), color: roll.pick(COLORS) }));
   }, []);
   useFrame(({ clock }) => {
-    const { trial } = useCourt.getState();
-    const on = trial?.verdict?.grade === 'justa' && !reducedMotion();
+    const on = wanted && !reducedMotion();
     if (!on) start.current = null;
     else start.current ??= clock.elapsedTime;
     const t = on ? clock.elapsedTime - start.current! : LASTS;
