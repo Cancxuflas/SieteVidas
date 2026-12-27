@@ -4,7 +4,7 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios y **mi 
 
 ![Mapa del centro comercial junto al agua, con mi casa en un islote unida por un puente](docs/mapa.jpg)
 
-**[Entrar](https://cancxuflas.github.io/SieteVidas/)** · [Ver mis proyectos](https://cancxuflas.github.io/SieteVidas/#/habitacion/ordenador/proyectos)
+**[Entrar](https://cancxuflas.github.io/SieteVidas/)** · **[Visita guiada de un minuto](https://cancxuflas.github.io/SieteVidas/#/visita)** · [Ver mis proyectos](https://cancxuflas.github.io/SieteVidas/#/habitacion/ordenador/proyectos)
 
 | | |
 | --- | --- |
@@ -81,6 +81,7 @@ src/
     pinball/ plano de la mesa, física, reglamento y marcador
     claw/   máquina de gancho: medidas, pinza y partida
   plushes/  peluches: cuáles hay, física, escultura, tela y los ganados
+  tour/     visita guiada: sus paradas y la tarjeta que las acompaña
   zones/    registro de zonas y una carpeta por zona
     map/    mapa del centro comercial, desde el que se entra a todo
     arcade/ Extra Life: sala 3D (room/), menú y partidas (ui/)

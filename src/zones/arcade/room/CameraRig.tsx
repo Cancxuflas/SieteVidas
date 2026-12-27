@@ -9,6 +9,8 @@ import { Claw } from '../../../games/claw/claw';
 import { BOX } from '../../../games/claw/machine';
 import { TABLE } from '../../../games/pinball/table';
 import type { GameId } from '../../../games/registry';
+import type { View } from '../../../tour/steps';
+import { tourView } from '../../../tour/store';
 import { useArcade } from '../store';
 import { CABINET_SCALE, CABINETS, CLAW, CLAW_POSE, PINBALL } from './layout';
 import { tableToRoom } from './tableToRoom';
@@ -42,6 +44,12 @@ const SEATS: Partial<Record<GameId, Seat>> = {
   },
 };
 
+/** Encuadres de la visita guiada: dónde se pone la cámara y a qué mira. */
+const TOUR_SPOTS: Partial<Record<View, { at: Vector3; look: Vector3 }>> = {
+  maquinas: { at: new Vector3(1.1, 1.75, 3.1), look: new Vector3(-1.9, 1.25, -0.5) },
+  mesas: { at: new Vector3(0, 1.75, -0.6), look: new Vector3(0, 1.1, -3.7) },
+};
+
 /** Lleva la cámara de la entrada a la máquina elegida y de vuelta. */
 export function CameraRig() {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
@@ -73,6 +81,8 @@ export function CameraRig() {
   );
   /** Cuánto se asoma por el lateral, de 0 a 1. */
   const aside = useRef(0);
+  /** Cuánto manda la visita guiada, de 0 a 1, y desde dónde mira. */
+  const guided = useRef({ weight: 0, at: new Vector3(), look: new Vector3() });
   /** Zona libre suavizada: al aparecer los mandos, el mueble se recoloca sin saltos. */
   const insets = useRef({ top: 90, bottom: 20, left: 0, right: 0 });
 
@@ -95,6 +105,19 @@ export function CameraRig() {
     home.set(sway.current.x * 0.45, 1.75 + sway.current.y * 0.15, aspect < 1 ? 6.8 : 5.4);
     look.copy(HOME_TARGET);
     look.x += sway.current.x * 0.5;
+
+    const { current: tour } = guided;
+    const wanted = TOUR_SPOTS[tourView()!];
+    if (wanted) {
+      // De un encuadre a otro se pasa andando, no de golpe.
+      const pace = still || tour.weight < 0.01 ? 1 : 1 - Math.exp(-1.5 * delta);
+      tour.at.lerp(wanted.at, pace);
+      tour.look.lerp(wanted.look, pace);
+    }
+    tour.weight = still ? Number(!!wanted) : MathUtils.damp(tour.weight, wanted ? 1 : 0, 1.5, delta);
+    home.lerp(tour.at, tour.weight);
+    look.lerp(tour.look, tour.weight);
+    if (!still) home.x += Math.sin(state.clock.elapsedTime * 0.35) * 0.25 * tour.weight;
 
     if (spot) {
       const [x, , z] = spot.position;

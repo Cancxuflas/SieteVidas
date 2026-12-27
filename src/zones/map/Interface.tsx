@@ -6,6 +6,7 @@ import { enterZone } from '../../core/travel';
 import { useBottomBar } from '../../core/useBottomBar';
 import { useNotice } from '../../core/useNotice';
 import { unlockAudio } from '../../engine/audio';
+import { startTour } from '../../tour/store';
 import { PROJECTS_PATH } from '../bedroom/route';
 import { ZONES } from '../registry';
 import { highlight, selectZone, useMap } from './store';
@@ -32,6 +33,16 @@ export default function MapInterface() {
           </p>
         </div>
         <div className="tools">
+          <button
+            type="button"
+            className="ghost start-tour"
+            onClick={() => {
+              unlockAudio();
+              startTour();
+            }}
+          >
+            Visita guiada
+          </button>
           <button type="button" className="ghost" onClick={() => enterZone(...PROJECTS_PATH)}>
             Ver mis proyectos
           </button>

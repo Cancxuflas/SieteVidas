@@ -23,4 +23,6 @@ function behindVeil(move: () => void) {
 
 /** Entra en una zona o, dándole más pasos, directamente en algo de dentro. */
 export const enterZone = (...path: string[]) => behindVeil(() => useNavigation.getState().go(path));
+/** Cambia de sitio sin añadir un paso al historial. */
+export const swapZone = (...path: string[]) => behindVeil(() => useNavigation.getState().replace(path));
 export const exitZone = () => behindVeil(() => useNavigation.getState().up());

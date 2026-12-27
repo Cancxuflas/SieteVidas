@@ -4,11 +4,12 @@ import { useEffect, useMemo, useRef } from 'react';
 import { MathUtils, type PerspectiveCamera, Vector3 } from 'three';
 import { Hotspot } from '../../core/Hotspot';
 import { ease, reducedMotion } from '../../core/motion';
-import { frameShot, placeCamera } from '../../core/shot';
+import { frameShot, mixShots, placeCamera, type Shot } from '../../core/shot';
 import { useStage } from '../../core/stage';
 import { useLens } from '../../core/useLens';
 import { useStaticShadows } from '../../core/useStaticShadows';
 import { useSway } from '../../core/useSway';
+import { tourView, useTour } from '../../tour/store';
 import { screenShot } from './computer/screen';
 import { Derek } from './derek/Derek';
 import { Furniture } from './Furniture';
@@ -19,11 +20,14 @@ import { OBJECTS } from './objects';
 import { useComputerPath } from './route';
 import { useBedroom } from './store';
 import { Toys } from './toys/Toys';
+import { derekAt } from './toys/whereabouts';
 
 export default function BedroomScene() {
   const quality = useStage((state) => state.quality);
   const { highlighted, ceiling, lamp } = useBedroom();
   const atComputer = useComputerPath() !== null;
+  const touring = useTour((state) => state.step !== null);
+  const quiet = atComputer || touring;
   useEffect(() => useStage.setState({ pointing: highlighted !== null }), [highlighted]);
   useStaticShadows();
 
@@ -41,7 +45,7 @@ export default function BedroomScene() {
             hint={hint({ ceiling, lamp })}
             marker={marker}
             highlighted={highlighted === id}
-            quiet={atComputer}
+            quiet={quiet}
             onHighlight={(on) => useBedroom.setState({ highlighted: on ? id : null })}
             onUse={use}
           >
@@ -49,8 +53,8 @@ export default function BedroomScene() {
           </Hotspot>
         );
       })}
-      <Derek quiet={atComputer} />
-      <Toys quiet={atComputer} />
+      <Derek quiet={quiet} />
+      <Toys quiet={quiet} />
       <RoomCamera atComputer={atComputer} />
       <EffectComposer multisampling={quality === 0 ? 0 : 4}>
         <Bloom mipmapBlur intensity={0.6} luminanceThreshold={0.92} luminanceSmoothing={0.2} />
@@ -86,6 +90,8 @@ function RoomCamera({ atComputer }: { atComputer: boolean }) {
     return frameShot(points, view, size, { top: Math.min(48, size.height * 0.07), bottom, left: 12, right: 12 });
   }, [size, bottom]);
   const seat = useMemo(() => screenShot(size, FOV), [size]);
+  /** La visita guiada sigue a Derek de cerca. */
+  const guided = useRef({ weight: 0, shot: { look: new Vector3(0, 0.3, 0), yaw: 0.5, pitch: 0.3, distance: 6.2, fov: FOV } as Shot });
   useFrame((_, delta) => {
     const step = reducedMotion() ? 1 : Math.min(delta, 0.05) / SIT_SECONDS;
     progress.current = MathUtils.clamp(progress.current + (atComputer ? step : -step), 0, 1);
@@ -93,7 +99,17 @@ function RoomCamera({ atComputer }: { atComputer: boolean }) {
     if (useBedroom.getState().seated !== seated) useBedroom.setState({ seated });
     const { x, y } = sway.current;
     const t = ease(progress.current);
-    placeCamera(camera, shot, seat, t, { yaw: x * 0.07 * (1 - t), pitch: -y * 0.04 * (1 - t) });
+    const { current: tour } = guided;
+    const following = tourView() === 'derek' && derekAt.y > -1;
+    tour.weight = reducedMotion() ? Number(following) : MathUtils.damp(tour.weight, following ? 1 : 0, 1.7, delta);
+    if (following) {
+      for (const axis of ['x', 'y', 'z'] as const) {
+        const spot = derekAt[axis] + (axis === 'y' ? 0.3 : 0);
+        tour.shot.look[axis] = tour.weight < 0.05 ? spot : MathUtils.damp(tour.shot.look[axis], spot, 2, delta);
+      }
+    }
+    const view = tour.weight > 0.001 ? mixShots(shot, tour.shot, tour.weight) : shot;
+    placeCamera(camera, view, seat, t, { yaw: x * 0.07 * (1 - t), pitch: -y * 0.04 * (1 - t) });
   });
   return null;
 }

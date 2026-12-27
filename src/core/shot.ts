@@ -26,7 +26,18 @@ export function frameShot(
   return { ...view, look: position.addScaledVector(ahead, distance), distance };
 }
 
-const look = new Vector3();
+/** Encuadre intermedio; `t` va de 0 a 1. */
+export function mixShots(from: Shot, to: Shot, t: number, into = { look: new Vector3() } as Shot): Shot {
+  into.yaw = MathUtils.lerp(from.yaw, to.yaw, t);
+  into.pitch = MathUtils.lerp(from.pitch, to.pitch, t);
+  // La distancia cambia en proporción para que el acercamiento se note uniforme.
+  into.distance = from.distance * (to.distance / from.distance) ** t;
+  into.fov = MathUtils.lerp(from.fov, to.fov, t);
+  into.look.lerpVectors(from.look, to.look, t);
+  return into;
+}
+
+const mixed = { look: new Vector3() } as Shot;
 
 /** Coloca la cámara entre dos encuadres; `t` va de 0 a 1. */
 export function placeCamera(
@@ -36,17 +47,14 @@ export function placeCamera(
   t: number,
   sway: { yaw: number; pitch: number } = { yaw: 0, pitch: 0 },
 ) {
-  const yaw = MathUtils.lerp(from.yaw, to.yaw, t) + sway.yaw;
-  const pitch = MathUtils.lerp(from.pitch, to.pitch, t) + sway.pitch;
-  // La distancia cambia en proporción para que el acercamiento se note uniforme.
-  const distance = from.distance * (to.distance / from.distance) ** t;
-  look.lerpVectors(from.look, to.look, t);
+  const { look, distance, fov, ...angles } = mixShots(from, to, t, mixed);
+  const yaw = angles.yaw + sway.yaw;
+  const pitch = angles.pitch + sway.pitch;
   camera.position
     .set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
     .multiplyScalar(distance)
     .add(look);
   camera.lookAt(look);
-  const fov = MathUtils.lerp(from.fov, to.fov, t);
   if (camera.fov !== fov) {
     camera.fov = fov;
     camera.updateProjectionMatrix();

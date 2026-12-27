@@ -90,6 +90,132 @@ canvas:focus {
   border-color: var(--ink);
 }
 
+/* Visita guiada */
+.guided .hud,
+.guided .lobby {
+  opacity: 0;
+}
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  justify-items: center;
+  padding: 14px;
+}
+.tour.open {
+  pointer-events: none;
+}
+.tour section {
+  pointer-events: auto;
+  display: grid;
+  gap: 10px;
+  width: min(620px, 100%);
+  padding: 14px 18px 16px;
+  color: #26305a;
+  background: rgb(255 251 245 / 0.96);
+  border-radius: 14px;
+  box-shadow: 0 10px 34px rgb(20 14 40 / 0.35);
+  outline: none;
+}
+.tour ol {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tour li {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #d9d3cf;
+}
+.tour li.done,
+.tour li i {
+  background: #d9603f;
+}
+.tour li i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: fill linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tour h2 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.tour p {
+  min-height: 3em;
+}
+.tour-buttons {
+  display: flex;
+  gap: 8px;
+}
+.tour-buttons .ghost {
+  color: inherit;
+  background: none;
+  border-color: rgb(38 48 90 / 0.3);
+}
+.tour-buttons .ghost:hover:enabled {
+  border-color: currentcolor;
+}
+.tour-buttons .primary {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 20px;
+  font-weight: 600;
+  color: #fff;
+  background: #b5452a;
+  border: 0;
+  border-radius: 8px;
+}
+.hud.day .ghost.start-tour {
+  color: #fff;
+  background: #b5452a;
+  border-color: #b5452a;
+}
+/* Móvil en horizontal: una franja baja, para no tapar lo que se enseña. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tour {
+    padding: 8px;
+  }
+  .tour section {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 16px;
+    width: 100%;
+    padding: 10px 14px;
+  }
+  .tour ol {
+    grid-column: span 2;
+  }
+  .tour h2 {
+    font-size: 17px;
+  }
+  .tour p {
+    min-height: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 480px) {
+  .tour-buttons .ghost {
+    padding: 0 11px;
+  }
+  .tour-buttons .primary {
+    padding: 0 14px;
+  }
+}
+
 /* Anuncio de un logro */
 .news {
   position: fixed;

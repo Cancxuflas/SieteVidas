@@ -5,6 +5,8 @@ import { SITE } from './config/site';
 import { Boundary } from './core/Boundary';
 import { useStage } from './core/stage';
 import { useNavigation } from './core/useNavigation';
+import { isLastStep, startTour, TOUR_ID, useTour } from './tour/store';
+import { Tour } from './tour/Tour';
 import { MAP, openZone, ZONES } from './zones/registry';
 
 const StageCanvas = lazy(() => import('./core/StageCanvas'));
@@ -44,10 +46,12 @@ export function App() {
   const { status, covered } = useStage();
   const zoneId = useNavigation((state) => state.path[0]);
   const zone = openZone(zoneId) ?? MAP;
+  const touring = useTour((state) => state.step !== null && !isLastStep(state.step));
 
   useEffect(() => {
     // Una dirección desconocida o de una zona sin abrir lleva al mapa.
-    if (zoneId !== undefined && zone === MAP) useNavigation.getState().replace([]);
+    if (zoneId === TOUR_ID) startTour();
+    else if (zoneId !== undefined && zone === MAP) useNavigation.getState().replace([]);
   }, [zoneId, zone]);
   useEffect(() => {
     if (zone !== MAP) visitZone(zone.id, OPEN_ZONES);
@@ -67,11 +71,15 @@ export function App() {
       <div aria-live="polite" className={status === 'loading' || covered ? 'veil on' : 'veil'}>
         {status === 'loading' && <p>{zone.loading}</p>}
       </div>
-      <Boundary key={zone.id} fallback={BROKEN}>
-        <Suspense fallback={null}>
-          <zone.Interface />
-        </Suspense>
-      </Boundary>
+      {/* Durante la visita, los mandos de cada zona se apartan. */}
+      <div className={touring ? 'guided' : undefined} inert={touring}>
+        <Boundary key={zone.id} fallback={BROKEN}>
+          <Suspense fallback={null}>
+            <zone.Interface />
+          </Suspense>
+        </Boundary>
+      </div>
+      <Tour />
       <News />
     </>
   );
