@@ -37,6 +37,19 @@ export const STEPS: readonly Step[] = [
     seconds: 8,
   },
   {
+    title: 'Ascensor infinito',
+    text: 'Diez mil plantas, y cada número es un mundo con sus habitantes. En la 2 viven orcos con mucho carácter.',
+    path: ['ascensor', '2'],
+    // Cuenta también lo que tarda en subir y abrir las puertas.
+    seconds: 12,
+  },
+  {
+    title: 'Juzgado de cosas absurdas',
+    text: 'Una tostadora denuncia al pan. Tú escuchas a los testigos, miras las pruebas y dictas sentencia. Hay seis casos.',
+    path: ['juzgado', 'tostadora'],
+    seconds: 12,
+  },
+  {
     title: 'Al otro lado del puente',
     text: 'Mi casa está un poco apartada, pero el mismo paseo une todas las puertas.',
     path: [],

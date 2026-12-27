@@ -1,3 +1,4 @@
+import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -9,6 +10,7 @@ import { Solid } from '../../core/Solid';
 import { useStage } from '../../core/stage';
 import { clearShelf } from '../../creatures/clay';
 import { armAngle, Octopus, OCTOPUS_PIECES, type ArmPose } from '../../creatures/Octopus';
+import { useTour } from '../../tour/store';
 import { Actor, type Acting } from './Actor';
 import { type Case, CAST, type Item, type Mood, type Who } from './cases';
 import { Confetti } from './Confetti';
@@ -17,7 +19,7 @@ import { EXHIBITS } from './exhibits';
 import { CLERK, GAVEL, headOf, itemAt, SPOTS, spotOf } from './layout';
 import { LOOKS, piecesOf } from './looks';
 import { Room } from './Room';
-import { face, hammer, highlight, show, useCourt } from './store';
+import { face, hammer, highlight, next, show, useCourt } from './store';
 import { line } from './trial';
 import { babble, murmur, speechTime } from './voice';
 import { View } from './View';
@@ -29,6 +31,8 @@ const speech = { who: null as Who | null, mood: 'normal' as Mood, until: 0 };
 function Speech() {
   const clock = useThree((state) => state.clock);
   const current = useCourt(({ trial }) => trial && line(trial));
+  // En la visita guiada no hay a quién pulsar: la conversación sigue sola, y se para con ella.
+  const alone = useTour(({ step, playing, arrived }) => step !== null && playing && arrived);
   const noisy = useCourt(({ trial }) => trial?.phase === 'noise');
   useEffect(() => {
     speech.who = current?.who ?? null;
@@ -37,6 +41,11 @@ function Speech() {
     Object.assign(speech, { mood, until: clock.elapsedTime + speechTime(text) });
     return babble(who, text, mood);
   }, [current, clock]);
+  useEffect(() => {
+    if (!alone || !current) return;
+    const timer = setTimeout(next, speechTime(current.text) * 1000 + 300);
+    return () => clearTimeout(timer);
+  }, [alone, current]);
   useEffect(() => (noisy ? murmur() : undefined), [noisy]);
   useEffect(() => () => void (speech.who = null), []);
   return null;
@@ -51,6 +60,24 @@ function moodOf(who: Who, seat: number): Mood {
   // Se queda con la cara de lo último que ha dicho sobre lo que se está hablando.
   if (trial.phase === 'talk') for (let i = trial.at; i >= 0; i--) if (trial.lines[i]!.who === who) return trial.lines[i]!.mood ?? 'normal';
   return trial.truth || seat > 1 ? 'normal' : trial.asked.length ? 'nervios' : seat === 0 ? 'enfado' : 'nervios';
+}
+
+/** En la visita guiada el cuadro de diálogo está oculto: lo que se dice sale en un bocadillo. */
+function Bubble({ who, tall }: { who: Who; tall: number }) {
+  const touring = useTour(({ step }) => step !== null);
+  const text = useCourt(({ trial }) => {
+    const current = trial && line(trial);
+    return current?.who === who ? current.text : null;
+  });
+  if (!touring || !text) return null;
+  return (
+    <Html position={[0, tall, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+      <div className="tag says trial" aria-hidden="true">
+        <strong>{CAST[who].name}</strong>
+        {text}
+      </div>
+    </Html>
+  );
 }
 
 const spot = new Vector3();
@@ -83,6 +110,7 @@ function Seat({ who, seat, file }: { who: Exclude<Who, 'secretario'>; seat: numb
       >
         <Actor who={who} acting={acting} seed={seat + 1} />
       </Hotspot>
+      <Bubble who={who} tall={LOOKS[who].tall + 0.12} />
     </group>
   );
 }
@@ -124,6 +152,7 @@ function Clerk() {
           <Solid paint={specs} />
         </Octopus>
       </group>
+      <Bubble who="secretario" tall={1.2} />
     </group>
   );
 }

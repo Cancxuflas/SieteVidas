@@ -6,6 +6,7 @@ import { reducedMotion } from '../../core/motion';
 import { useStage } from '../../core/stage';
 import { useNavigation } from '../../core/useNavigation';
 import { playSound } from '../../engine/audio';
+import { isTouring } from '../../tour/store';
 import { Cabin } from './Cabin';
 import { clearShelf } from '../../creatures/clay';
 import { OCTOPUS_PIECES } from '../../creatures/Octopus';
@@ -20,7 +21,7 @@ import SnailTown from './places/SnailTown';
 import Void from './places/Void';
 import { Ride } from './ride';
 import { Sky } from './scenery';
-import { type Phase, shownFloor, useElevator } from './store';
+import { greet, type Phase, shownFloor, useElevator } from './store';
 import { View } from './View';
 
 const PLACES: Record<PlaceId, ComponentType<{ floor: Floor }>> = {
@@ -64,6 +65,8 @@ function Motor({ ride }: { ride: Ride }) {
       if (ride.phase === 'open') writeDown(ride.shown!);
     }
     useElevator.setState({ phase: ride.phase, shown: ride.shown, speech: null });
+    // En la visita guiada no se puede pulsar a nadie: saludan ellos.
+    if (ride.phase === 'open' && isTouring()) greet(shownFloor(ride.shown)!.people[0]!);
   });
   return null;
 }

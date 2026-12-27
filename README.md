@@ -4,7 +4,7 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **a
 
 ![Mapa del centro comercial junto al agua, con mi casa en un islote unida por un puente](docs/mapa.jpg)
 
-**[Entrar](https://cancxuflas.github.io/SieteVidas/)** · **[Visita guiada de un minuto](https://cancxuflas.github.io/SieteVidas/#/visita)** · [Ver mis proyectos](https://cancxuflas.github.io/SieteVidas/#/habitacion/ordenador/proyectos)
+**[Entrar](https://cancxuflas.github.io/SieteVidas/)** · **[Visita guiada de minuto y medio](https://cancxuflas.github.io/SieteVidas/#/visita)** · [Ver mis proyectos](https://cancxuflas.github.io/SieteVidas/#/habitacion/ordenador/proyectos)
 
 | | |
 | --- | --- |

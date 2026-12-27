@@ -14,6 +14,13 @@ test('la visita recorre la web y acaba en un contacto que se puede pulsar @movil
   await expect(page).toHaveURL(/#\/extra-life$/);
   await next(page).click();
   await next(page).click();
+  await expect(page).toHaveURL(/#\/ascensor\/2$/);
+  // Al abrirse las puertas, saludan sin que nadie los pulse.
+  await expect(page.locator('.tag.says')).toBeVisible({ timeout: 25_000 });
+  await next(page).click();
+  await expect(page).toHaveURL(/#\/juzgado\/tostadora$/);
+  await expect(page.locator('.tag.says')).toContainText('El secretario');
+  await next(page).click();
   await expect(page).toHaveURL(/#\/$/);
   await next(page).click();
   await expect(page).toHaveURL(/#\/habitacion$/);
@@ -54,9 +61,9 @@ test('Atrás abandona la visita y vuelve al mapa', async ({ page }) => {
 
 test('pasar deprisa las paradas no la deja atascada', async ({ page }) => {
   await page.goto('/#/visita');
-  for (let i = 0; i < 6; i++) await next(page).click();
+  for (let i = 0; i < 8; i++) await next(page).click();
   await expect(page.getByRole('dialog', { name: 'Contacto' })).toBeVisible();
-  for (let i = 0; i < 6; i++) await card(page).getByRole('button', { name: 'Anterior' }).click();
+  for (let i = 0; i < 8; i++) await card(page).getByRole('button', { name: 'Anterior' }).click();
   await stop(page, 'Bienvenido a Siete Vidas');
   await expect(page).toHaveURL(/#\/$/);
 });

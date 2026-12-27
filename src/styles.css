@@ -1624,3 +1624,14 @@ canvas:focus {
     font-size: 14px;
   }
 }
+@media (orientation: landscape) and (max-height: 520px) {
+  .tag.says.trial {
+    max-width: 420px;
+    padding: 4px 12px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .tag.says.trial strong {
+    font-size: 15px;
+  }
+}
