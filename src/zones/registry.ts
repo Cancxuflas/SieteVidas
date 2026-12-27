@@ -17,6 +17,11 @@ const elevator = {
   Interface: () => import('./elevator/Interface'),
 };
 
+const court = {
+  Scene: () => import('./court/Scene'),
+  Interface: () => import('./court/Interface'),
+};
+
 /** Punto de partida: la dirección vacía. */
 export const MAP: ZoneModule = {
   id: '',
@@ -83,17 +88,21 @@ export const ZONES: readonly Zone[] = [
     },
   },
   {
-    id: 'biblioteca',
-    status: 'soon',
-    title: 'Biblioteca',
-    description: 'Un rincón tranquilo para leer.',
+    id: 'juzgado',
+    status: 'open',
+    title: 'Juzgado absurdo',
+    description: 'Una tostadora denuncia al pan. La sentencia la dictas tú.',
+    loading: 'Todos en pie…',
+    Scene: lazy(court.Scene),
+    Interface: lazy(court.Interface),
+    preload: () => Promise.all([court.Scene(), court.Interface()]),
     place: {
       at: [-8.3, -6.6],
       level: TERRACE_HEIGHT,
       facing: 0.36,
       size: [6, 3.4, 4.4],
       color: '#6fd3a8',
-      Building: lazy(() => import('./upcoming/Library')),
+      Building: lazy(() => import('./court/Building')),
     },
   },
   {

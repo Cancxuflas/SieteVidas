@@ -1264,3 +1264,363 @@ canvas:focus {
     max-height: calc(100% - 70px);
   }
 }
+
+/* Juzgado */
+.court header p {
+  max-width: 62ch;
+  padding: 5px 12px;
+  margin: 4px 0 0 -12px;
+  opacity: 1;
+  border-radius: 8px;
+  background: rgb(38 24 20 / 0.76);
+}
+.court h1 {
+  text-shadow: 0 2px 10px rgb(38 24 20 / 0.8);
+}
+.court .ghost {
+  background: rgb(38 24 20 / 0.82);
+}
+.bench {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 18px 18px;
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(1060px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Carpetas de expediente */
+.case {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: 64px;
+  padding: 9px 14px 10px;
+  text-align: left;
+  color: #33221a;
+  background: #ecd3a0;
+  border: 0;
+  border-left: 7px solid #b8433a;
+  border-radius: 4px 12px 8px 4px;
+}
+.case strong {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.case span {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.case .found {
+  font-weight: 600;
+  color: #8c2a22;
+}
+.case.on {
+  background: #fff0cc;
+}
+.tally {
+  padding: 2px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  background: rgb(38 24 20 / 0.76);
+}
+.hearing {
+  display: grid;
+  gap: 10px;
+  width: min(980px, 100%);
+  pointer-events: auto;
+}
+.speech {
+  justify-self: center;
+  width: min(760px, 100%);
+  min-height: 108px;
+  padding: 12px 20px 14px;
+  color: #2e2019;
+  background: #fff8ea;
+  border: 0 solid;
+  border-left-width: 10px;
+  border-radius: 6px 14px 14px 6px;
+}
+.speech strong {
+  font-size: 16px;
+}
+.speech p {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.court .main {
+  min-height: 48px;
+  padding: 0 26px;
+  font-weight: 700;
+  color: #fff;
+  background: #a8332a;
+  border: 0;
+  border-radius: 10px;
+}
+.court .main:hover {
+  background: #bf4034;
+}
+.court .hearing .ghost {
+  min-height: 48px;
+}
+.court h2 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.options,
+.questions,
+.uproar {
+  display: grid;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  border-radius: 14px;
+  background: rgb(38 24 20 / 0.86);
+}
+.uproar {
+  justify-self: center;
+  justify-items: center;
+  font-size: 18px;
+}
+.options {
+  grid-template-columns: 4fr 3fr;
+}
+.options > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+.options h2 {
+  grid-column: 1 / -1;
+}
+.options .main {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.option {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: left;
+  color: #33221a;
+  background: #f8e7c4;
+  border: 0;
+  border-radius: 8px;
+}
+.option small {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6a4a38;
+}
+.option:hover:enabled {
+  background: #fff6e0;
+}
+.option.key {
+  background: #ffd46e;
+}
+.option:disabled {
+  color: #ecdccb;
+  background: #5a443a;
+  opacity: 1;
+}
+.option:disabled small {
+  color: #ecdccb;
+}
+.questions ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.questions .option {
+  height: 100%;
+}
+.questions .ghost {
+  justify-self: center;
+}
+.ending {
+  display: grid;
+  gap: 10px;
+}
+/* Recorte de periódico */
+.gazette {
+  justify-self: center;
+  width: min(640px, 100%);
+  padding: 10px 24px 14px;
+  text-align: center;
+  color: #2b2320;
+  background: #f4ecdc;
+  border-top: 8px solid #8a6d3a;
+}
+.gazette.justa {
+  border-color: #2f7d5c;
+}
+.gazette.injusta {
+  border-color: #a8332a;
+}
+.gazette .masthead {
+  padding-bottom: 4px;
+  font: 700 15px Georgia, 'Times New Roman', serif;
+  border-bottom: 1px solid #2b2320;
+}
+.gazette h2 {
+  margin: 8px 0 6px;
+  font: 700 clamp(22px, 2.6vw, 30px) / 1.12 Georgia, 'Times New Roman', serif;
+}
+.gazette p {
+  line-height: 1.35;
+}
+.gazette .left {
+  margin-top: 6px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .court .bench {
+    padding: 0 10px 12px;
+  }
+  .court h1 {
+    font-size: 23px;
+  }
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case {
+    padding: 8px 10px;
+  }
+  .case .charge {
+    display: none;
+  }
+  .speech {
+    min-height: 122px;
+    padding: 10px 14px 12px;
+  }
+  .speech p {
+    font-size: 18px;
+  }
+  .options {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 12px 12px;
+  }
+  .options > div:nth-child(2) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .option {
+    padding: 6px 10px;
+    font-size: 15px;
+  }
+  .questions ul {
+    grid-template-columns: 1fr;
+  }
+  .gazette {
+    padding: 8px 16px 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .court .bench {
+    gap: 4px;
+    padding: 0 12px 8px;
+  }
+  .court h1 {
+    font-size: 20px;
+  }
+  .court header p.notice {
+    margin-top: 2px;
+    padding: 2px 12px;
+    font-size: 14px;
+  }
+  .cases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .case {
+    min-height: 48px;
+    padding: 5px 10px;
+  }
+  .case .charge {
+    display: none;
+  }
+  .case strong {
+    font-size: 15px;
+  }
+  .hearing {
+    gap: 6px;
+  }
+  .hearing:has(.speech) {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .speech {
+    min-height: 74px;
+    padding: 6px 14px 8px;
+  }
+  .speech p {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .options,
+  .questions {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .options > div {
+    gap: 5px;
+  }
+  .options > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .court h2 {
+    font-size: 14px;
+  }
+  .options h2 {
+    display: none;
+  }
+  .option {
+    min-height: 44px;
+    padding: 3px 10px;
+    font-size: 14px;
+  }
+  .options .option small {
+    display: none;
+  }
+  .options .main {
+    min-height: 44px;
+  }
+  .ending {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .ending .acts {
+    flex-direction: column;
+  }
+  .gazette {
+    padding: 4px 14px 8px;
+  }
+  .gazette h2 {
+    margin: 3px 0;
+    font-size: 19px;
+  }
+  .gazette p {
+    font-size: 14px;
+  }
+}

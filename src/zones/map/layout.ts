@@ -5,7 +5,7 @@ import { type Corner, type Point, roundCorners, roundedRect } from '../../core/o
  * El recinto ocupa el fondo y la derecha; mi casa, un islote unido por un puente.
  */
 
-/** Altura de la terraza donde están la biblioteca y el ascensor. */
+/** Altura de la terraza donde están el juzgado y el ascensor. */
 export const TERRACE_HEIGHT = 1.5;
 export const WATER_LEVEL = -0.55;
 

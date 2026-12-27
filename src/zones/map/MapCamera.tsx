@@ -41,7 +41,7 @@ function overviewShot(size: { width: number; height: number }, bottom: number): 
   // En vertical importa que los edificios se vean grandes: el borde del agua puede salirse.
   const edge = portrait ? BASE.map(([x, z]) => [x * 0.87, z * 0.87] as const) : BASE;
   const points = edge.map(([x, z]) => new Vector3(x, z > 0 ? -1.2 : 0, z));
-  // Lo más alto del fondo: la biblioteca y la torre del ascensor.
+  // Lo más alto del fondo: el juzgado y la torre del ascensor.
   for (const { place } of ZONES) points.push(new Vector3(place.at[0], place.level + place.size[1] + 2.4, place.at[1]));
   const view = portrait ? { ...VIEW, pitch: PORTRAIT_PITCH } : VIEW;
   return frameShot(points, view, size, { top: Math.min(66, size.height * 0.14), bottom, left: 8, right: 8 });

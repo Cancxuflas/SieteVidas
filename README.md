@@ -1,6 +1,6 @@
 # Un centro comercial en 3D, en el navegador
 
-Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **ascensor** que lleva a mundos con sus habitantes y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
+Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **ascensor** que lleva a mundos con sus habitantes, un **juzgado** donde los objetos se denuncian entre sí y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
 
 ![Mapa del centro comercial junto al agua, con mi casa en un islote unida por un puente](docs/mapa.jpg)
 
@@ -16,10 +16,16 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **a
 | **La Zarpa.** Máquina de gancho con peluches blandos. Los que ganas acaban en la habitación. | **El ordenador.** Ventanas, notas, récords y proyectos con datos de GitHub. |
 | ![Aldea de orcos vista desde el ascensor](docs/ascensor.jpg) | ![Oficina bajo el agua atendida por pulpos](docs/oficina.jpg) |
 | **Ascensor infinito.** Diez mil plantas, cada una un mundo que sale de su número. | **Sus habitantes.** Orcos, pulpos y caracoles esculpidos por código, cada uno con su oficio. |
+| ![Juzgado con una tostadora y una rebanada de pan en los estrados](docs/juzgado.jpg) | ![Primer plano de la luna, enfadada, mientras se la interroga](docs/testigo.jpg) |
+| **Juzgado absurdo.** Una tostadora denuncia al pan. Se escucha, se mira y se sentencia. | **Los testigos.** Veintidós personajes con sus gestos, su voz y sus excusas. |
 
 ## Ascensor infinito
 
 Cada número, del 0 al 9999, es un mundo con su lugar, su hora, sus habitantes y, a veces, una rareza. Todo sale del número: no hay ninguna planta guardada, y el mismo enlace lleva a todo el mundo al mismo sitio.
+
+## Juzgado absurdo
+
+Seis casos. En cada uno se interroga a las partes y a dos testigos, se examinan tres pruebas y se dicta una de cuatro sentencias, con su final y su titular. La justa solo aparece al descubrir qué pasó de verdad: hay que dar con la prueba que lo cambia todo y enseñársela a quien toca.
 
 ## Juegos
 
@@ -87,13 +93,14 @@ src/
     pinball/ plano de la mesa, física, reglamento y marcador
     claw/   máquina de gancho: medidas, pinza y partida
   plushes/  peluches: cuáles hay, física, escultura, tela y los ganados
+  creatures/ habitantes esculpidos por código: orcos, pulpos y caracoles
   tour/     visita guiada: sus paradas y la tarjeta que las acompaña
   zones/    registro de zonas y una carpeta por zona
     map/    mapa del centro comercial, desde el que se entra a todo
     arcade/ Extra Life: sala 3D (room/), menú y partidas (ui/)
     elevator/ Ascensor infinito: plantas, trayecto y cabina
-      creatures/ sus habitantes, esculpidos por código: orcos, pulpos y caracoles
       places/ los mundos a los que llega
+    court/  Juzgado absurdo: casos, juicio, personajes y sala
     bedroom/ mi habitación: muebles, luces y objetos interactivos
       computer/ el ordenador: escritorio, ventanas y programas
       toys/ los peluches ganados: dónde se apoyan y cómo se arrastran
@@ -112,6 +119,8 @@ Algunas decisiones:
 - **Proyectos con datos reales y sin claves a la vista.** Cada publicación, y una tarea diaria, piden a GitHub los datos públicos y los guardan en un JSON junto a la web. La clave es la temporal de GitHub Actions y no sale de ahí. Si GitHub falla se publica con los últimos datos buenos; si envejecen, la web lo dice y deja actualizarlos desde el navegador.
 - **Un gato que decide solo.** El comportamiento de Derek es una máquina de estados sin nada de 3D: recibe tiempo, caricias y luces, y se le lee el estado. Las pruebas simulan una hora de su vida y comprueban que no atraviesa ningún mueble.
 - **Esculpido por código.** El cuerpo de Derek se genera con funciones de distancia y se anima con un esqueleto. Las posturas solo dicen dónde van cadera, cabeza y patas; codos y rodillas se calculan.
+- **Un juicio es un dato.** Los casos son texto y nada más. El juicio es un estado que avanza con funciones puras, y las pruebas recorren los seis casos hasta su sentencia justa.
+- **Una cara para todos.** Veintidós cuerpos distintos comparten una cara con seis gestos, que pasa de uno a otro sin saltos, y unos brazos sin huesos. Cada voz es un balbuceo sintetizado con el tono de quien habla.
 - **Direcciones con almohadilla.** `#/extra-life/pinball` se puede compartir y recargar en GitHub Pages sin configurar nada.
 - **La lógica no conoce React ni el DOM.** Cada juego cumple la interfaz `Game` (`update`, `draw`, `autopilot`), y por eso se puede probar en Node y pintar igual en la partida y en la máquina 3D.
 - **Paso fijo de 1/60 s.** El juego va a la misma velocidad en monitores de 60 y de 144 Hz.
