@@ -1,6 +1,6 @@
 # Un centro comercial en 3D, en el navegador
 
-Un sitio que se explora: una **sala recreativa** con ocho juegos propios y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
+Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **ascensor** que lleva a mundos con sus habitantes y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
 
 ![Mapa del centro comercial junto al agua, con mi casa en un islote unida por un puente](docs/mapa.jpg)
 
@@ -14,6 +14,8 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios y **mi 
 | **Duelo Neón.** Luchadores animados con un esqueleto, sin sprites. | **Mi habitación.** Luces que se encienden y un gato que decide solo qué hacer. |
 | ![La pinza de La Zarpa con un peluche cogido](docs/zarpa.jpg) | ![Programa de proyectos en el ordenador](docs/proyectos.jpg) |
 | **La Zarpa.** Máquina de gancho con peluches blandos. Los que ganas acaban en la habitación. | **El ordenador.** Ventanas, notas, récords y proyectos con datos de GitHub. |
+| ![Aldea de orcos vista desde el ascensor](docs/ascensor.jpg) | ![Oficina bajo el agua atendida por pulpos](docs/oficina.jpg) |
+| **Ascensor infinito.** Diez mil plantas, cada una un mundo que sale de su número. | **Sus habitantes.** Orcos, pulpos y caracoles esculpidos por código, cada uno con su oficio. |
 
 ## Ascensor infinito
 
