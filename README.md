@@ -1,6 +1,6 @@
 # Un centro comercial en 3D, en el navegador
 
-Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **ascensor** que lleva a mundos con sus habitantes, un **juzgado** donde los objetos se denuncian entre sí y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
+Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **ascensor** que lleva a mundos con sus habitantes, un **juzgado** donde los objetos se denuncian entre sí, una **cafetería** de bebidas imposibles y **mi habitación**, con un ordenador que funciona, mis proyectos y mi gato Derek.
 
 ![Mapa del centro comercial junto al agua, con mi casa en un islote unida por un puente](docs/mapa.jpg)
 
@@ -18,6 +18,8 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios, un **a
 | **Ascensor infinito.** Diez mil plantas, cada una un mundo que sale de su número. | **Sus habitantes.** Orcos, pulpos y caracoles esculpidos por código, cada uno con su oficio. |
 | ![Juzgado con una tostadora y una rebanada de pan en los estrados](docs/juzgado.jpg) | ![Primer plano de la luna, enfadada, mientras se la interroga](docs/testigo.jpg) |
 | **Juzgado absurdo.** Una tostadora denuncia al pan. Se escucha, se mira y se sentencia. | **Los testigos.** Veintidós personajes con sus gestos, su voz y sus excusas. |
+| ![La luna espera mientras un tarro de melodía se vuelca en su taza](docs/cafeteria.jpg) | ![Taza vista desde arriba con una hoja dibujada en la espuma](docs/espuma.jpg) |
+| **Cafetería de lo imposible.** Se mezcla algo que no está en la carta y se ve qué le pasa a quien se lo bebe. | **Espuma.** Un líquido simulado: la leche aparta el café y el palillo lo arrastra. |
 
 ## Ascensor infinito
 
@@ -26,6 +28,10 @@ Cada número, del 0 al 9999, es un mundo con su lugar, su hora, sus habitantes y
 ## Juzgado absurdo
 
 Seis casos. En cada uno se interroga a las partes y a dos testigos, se examinan tres pruebas y se dicta una de cuatro sentencias, con su final y su titular. La justa solo aparece al descubrir qué pasó de verdad: hay que dar con la prueba que lo cambia todo y enseñársela a quien toca.
+
+## Cafetería de lo imposible
+
+Ocho clientes piden cosas que no existen, como dormir cinco minutos o quitarse peso de encima. Hay cuatro bebidas y doce ingredientes, y las pistas están en lo que dicen. Después se puede dibujar en la espuma. Hay un noveno cliente que busca a alguien que programe: a ese se le enseña [mi currículum](https://cancxuflas.github.io/SieteVidas/#/cafeteria/curriculum), que se imprime en una hoja.
 
 ## Juegos
 
@@ -83,7 +89,7 @@ La dirección decide qué se ve. Cada zona aporta una escena 3D y una interfaz H
 
 ```
 src/
-  config/   nombre y dirección del sitio, proyectos y contacto
+  config/   nombre y dirección del sitio, proyectos, contacto y currículum
   achievements/ logros: cuáles hay, cómo se guardan y su anuncio
   core/     navegación, Canvas 3D único, calidad, ajustes y guardado
   engine/   contrato de los juegos, mandos, sonido y utilidades de dibujo
@@ -93,19 +99,20 @@ src/
     pinball/ plano de la mesa, física, reglamento y marcador
     claw/   máquina de gancho: medidas, pinza y partida
   plushes/  peluches: cuáles hay, física, escultura, tela y los ganados
-  creatures/ habitantes esculpidos por código: orcos, pulpos y caracoles
+  creatures/ habitantes esculpidos por código, para cualquier zona
+    cast/   los objetos con cara: cuerpos, gestos, brazos y voces
   tour/     visita guiada: sus paradas y la tarjeta que las acompaña
   zones/    registro de zonas y una carpeta por zona
     map/    mapa del centro comercial, desde el que se entra a todo
     arcade/ Extra Life: sala 3D (room/), menú y partidas (ui/)
     elevator/ Ascensor infinito: plantas, trayecto y cabina
       places/ los mundos a los que llega
-    court/  Juzgado absurdo: casos, juicio, personajes y sala
+    court/  Juzgado absurdo: casos, juicio y sala
+    cafe/   Cafetería: carta, pedidos, espuma, barra y currículum
     bedroom/ mi habitación: muebles, luces y objetos interactivos
       computer/ el ordenador: escritorio, ventanas y programas
       toys/ los peluches ganados: dónde se apoyan y cómo se arrastran
       derek/ mi gato: comportamiento, recorridos, posturas, modelo y voz
-    upcoming/ edificios de las zonas que aún no abren
 tests/      pruebas de la lógica, en Node
 e2e/        pruebas en un navegador real
 ```
@@ -120,7 +127,8 @@ Algunas decisiones:
 - **Un gato que decide solo.** El comportamiento de Derek es una máquina de estados sin nada de 3D: recibe tiempo, caricias y luces, y se le lee el estado. Las pruebas simulan una hora de su vida y comprueban que no atraviesa ningún mueble.
 - **Esculpido por código.** El cuerpo de Derek se genera con funciones de distancia y se anima con un esqueleto. Las posturas solo dicen dónde van cadera, cabeza y patas; codos y rodillas se calculan.
 - **Un juicio es un dato.** Los casos son texto y nada más. El juicio es un estado que avanza con funciones puras, y las pruebas recorren los seis casos hasta su sentencia justa.
-- **Una cara para todos.** Veintidós cuerpos distintos comparten una cara con seis gestos, que pasa de uno a otro sin saltos, y unos brazos sin huesos. Cada voz es un balbuceo sintetizado con el tono de quien habla.
+- **Una cara para todos.** Veinticinco cuerpos distintos comparten una cara con siete gestos, que pasa de uno a otro sin saltos, y unos brazos sin huesos. Cada voz es un balbuceo sintetizado con el tono de quien habla.
+- **Espuma que se mueve.** La superficie de la taza es una simulación de fluidos pequeña, en paso fijo y sin nada de 3D. Verter aparta lo que había sin perder leche, y las pruebas miden que la cantidad no cambia.
 - **Direcciones con almohadilla.** `#/extra-life/pinball` se puede compartir y recargar en GitHub Pages sin configurar nada.
 - **La lógica no conoce React ni el DOM.** Cada juego cumple la interfaz `Game` (`update`, `draw`, `autopilot`), y por eso se puede probar en Node y pintar igual en la partida y en la máquina 3D.
 - **Paso fijo de 1/60 s.** El juego va a la misma velocidad en monitores de 60 y de 144 Hz.
