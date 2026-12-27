@@ -1,7 +1,7 @@
 import type { Path } from '../core/navigation';
 
 /** Encuadre propio de la visita; cada zona sabe colocar la cámara en los suyos. */
-export type View = 'plaza' | 'maquinas' | 'mesas' | 'puente' | 'derek';
+export type View = 'plaza' | 'maquinas' | 'mesas' | 'derek';
 
 export interface Step {
   title: string;
@@ -47,14 +47,13 @@ export const STEPS: readonly Step[] = [
     title: 'Juzgado de cosas absurdas',
     text: 'Una tostadora denuncia al pan. Tú escuchas a los testigos, miras las pruebas y dictas sentencia. Hay seis casos.',
     path: ['juzgado', 'tostadora'],
-    seconds: 12,
+    seconds: 11,
   },
   {
-    title: 'Al otro lado del puente',
-    text: 'Mi casa está un poco apartada, pero el mismo paseo une todas las puertas.',
-    path: [],
-    view: 'puente',
-    seconds: 6,
+    title: 'Cafetería de lo imposible',
+    text: 'Una nube quiere quitarse peso. Se mezclan ingredientes raros, se dibuja en la espuma, que es un líquido simulado, y se ve qué le pasa.',
+    path: ['cafeteria', 'nube'],
+    seconds: 11,
   },
   {
     title: 'Mi habitación, con Derek',

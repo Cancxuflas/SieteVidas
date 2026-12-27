@@ -23,7 +23,6 @@ const SECONDS = 1.5;
 /** Encuadres de la visita guiada. */
 const TOUR_SHOTS: Partial<Record<View, Shot>> = {
   plaza: { look: new Vector3(0.5, 0.8, 0.5), yaw: 0.05, pitch: 0.42, distance: 46, fov: 24 },
-  puente: { look: new Vector3(-7.6, 0.6, 4.6), yaw: 0.34, pitch: 0.36, distance: 21, fov: 30 },
 };
 
 /** Delante de la puerta de una zona, mirando hacia dentro. */

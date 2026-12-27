@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { STEPS } from '../src/tour/steps';
 import { PROGRAMS } from '../src/zones/bedroom/computer/registry';
+import { isGuest } from '../src/zones/cafe/menu';
 import { findCase } from '../src/zones/court/cases';
 import { parseFloor } from '../src/zones/elevator/floors';
 import { openZone, ZONES } from '../src/zones/registry';
@@ -12,6 +13,7 @@ describe('Visita guiada', () => {
       if (zone) expect(openZone(zone), title).not.toBeNull();
       if (zone === 'ascensor') expect(parseFloor(place), title).not.toBeNull();
       else if (zone === 'juzgado') expect(findCase(place), title).not.toBeNull();
+      else if (zone === 'cafeteria') expect(isGuest(place!), title).toBe(true);
       else if (place) expect([zone, place], title).toEqual(['habitacion', 'ordenador']);
       if (program) expect(PROGRAMS.map(({ id }) => id), title).toContain(program);
     }

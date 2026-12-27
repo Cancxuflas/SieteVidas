@@ -21,7 +21,9 @@ test('la visita recorre la web y acaba en un contacto que se puede pulsar @movil
   await expect(page).toHaveURL(/#\/juzgado\/tostadora$/);
   await expect(page.locator('.tag.says')).toContainText('El secretario');
   await next(page).click();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/#\/cafeteria\/nube$/);
+  // El pedido se prepara y se sirve solo.
+  await expect(page.locator('.tag.says')).toContainText('La nube');
   await next(page).click();
   await expect(page).toHaveURL(/#\/habitacion$/);
   await next(page).click();
