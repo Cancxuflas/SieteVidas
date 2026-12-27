@@ -5,7 +5,7 @@ const lobby = (page: Page) => page.getByRole('navigation', { name: 'Juegos' });
 const places = (page: Page) => page.getByRole('navigation', { name: 'Zonas' });
 
 test('una dirección desconocida lleva al sitio más cercano que existe', async ({ page }) => {
-  for (const url of ['/', '/#/no-existe', '/#/cafeteria']) {
+  for (const url of ['/', '/#/no-existe']) {
     await page.goto(url);
     await expect(places(page)).toBeVisible();
     await expect(page).toHaveURL(/\/(#\/)?$/);
@@ -42,14 +42,9 @@ test('se entra a la sala haciendo clic en su edificio', async ({ page }) => {
   await expect(lobby(page)).toBeVisible();
 });
 
-test('el mapa se maneja con el teclado y avisa de lo que aún no abre', async ({ page }) => {
+test('el mapa se maneja con el teclado', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.veil.on')).toHaveCount(0);
-  const cafe = places(page).getByRole('button', { name: 'Cafetería' });
-  await cafe.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toHaveText('Cafetería: abrirá próximamente');
-  await expect(places(page)).toBeVisible();
   await places(page).getByRole('button', { name: 'Extra Life' }).focus();
   await page.keyboard.press('Enter');
   await expect(lobby(page)).toBeVisible();

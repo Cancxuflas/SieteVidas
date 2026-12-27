@@ -1,4 +1,8 @@
 import { CONTACTS } from '../../../../config/contact';
+import { toHash } from '../../../../core/navigation';
+import { enterZone } from '../../../../core/travel';
+
+const CV_PATH = ['cafeteria', 'curriculum'];
 
 export default function Contact() {
   return (
@@ -14,6 +18,18 @@ export default function Contact() {
             </a>
           </li>
         ))}
+        <li>
+          <a
+            href={toHash(CV_PATH)}
+            onClick={(event) => {
+              event.preventDefault();
+              enterZone(...CV_PATH);
+            }}
+          >
+            <strong>Currículum</strong>
+            <span>Para leer, imprimir o guardar en PDF</span>
+          </a>
+        </li>
       </ul>
     </div>
   );

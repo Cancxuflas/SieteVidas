@@ -22,6 +22,11 @@ const court = {
   Interface: () => import('./court/Interface'),
 };
 
+const cafe = {
+  Scene: () => import('./cafe/Scene'),
+  Interface: () => import('./cafe/Interface'),
+};
+
 /** Punto de partida: la dirección vacía. */
 export const MAP: ZoneModule = {
   id: '',
@@ -107,16 +112,20 @@ export const ZONES: readonly Zone[] = [
   },
   {
     id: 'cafeteria',
-    status: 'soon',
+    status: 'open',
     title: 'Cafetería',
-    description: 'El sitio donde hacer una pausa.',
+    description: 'Prepara bebidas imposibles para clientes muy raros.',
+    loading: 'Calentando la leche…',
+    Scene: lazy(cafe.Scene),
+    Interface: lazy(cafe.Interface),
+    preload: () => Promise.all([cafe.Scene(), cafe.Interface()]),
     place: {
       at: [9.6, 3.2],
       level: 0,
       facing: -0.5,
       size: [4.2, 3.2, 4.2],
       color: '#7cc7ff',
-      Building: lazy(() => import('./upcoming/Cafe')),
+      Building: lazy(() => import('./cafe/Building')),
     },
   },
 ];
