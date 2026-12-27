@@ -12,6 +12,11 @@ const bedroom = {
   Interface: () => import('./bedroom/Interface'),
 };
 
+const elevator = {
+  Scene: () => import('./elevator/Scene'),
+  Interface: () => import('./elevator/Interface'),
+};
+
 /** Punto de partida: la dirección vacía. */
 export const MAP: ZoneModule = {
   id: '',
@@ -60,17 +65,21 @@ export const ZONES: readonly Zone[] = [
     },
   },
   {
-    id: 'cine',
-    status: 'soon',
-    title: 'Cine',
-    description: 'Una sala de proyecciones.',
+    id: 'ascensor',
+    status: 'open',
+    title: 'Ascensor infinito',
+    description: 'Marca una planta: cada número es un mundo con sus habitantes.',
+    loading: 'Llamando al ascensor…',
+    Scene: lazy(elevator.Scene),
+    Interface: lazy(elevator.Interface),
+    preload: () => Promise.all([elevator.Scene(), elevator.Interface()]),
     place: {
       at: [10.5, -6.7],
       level: TERRACE_HEIGHT,
       facing: -0.34,
-      size: [6.6, 4.6, 5],
+      size: [4.7, 5.4, 4.5],
       color: '#ff6b5e',
-      Building: lazy(() => import('./upcoming/Cinema')),
+      Building: lazy(() => import('./elevator/Building')),
     },
   },
   {

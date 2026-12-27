@@ -15,6 +15,10 @@ Un sitio que se explora: una **sala recreativa** con ocho juegos propios y **mi 
 | ![La pinza de La Zarpa con un peluche cogido](docs/zarpa.jpg) | ![Programa de proyectos en el ordenador](docs/proyectos.jpg) |
 | **La Zarpa.** Máquina de gancho con peluches blandos. Los que ganas acaban en la habitación. | **El ordenador.** Ventanas, notas, récords y proyectos con datos de GitHub. |
 
+## Ascensor infinito
+
+Cada número, del 0 al 9999, es un mundo con su lugar, su hora, sus habitantes y, a veces, una rareza. Todo sale del número: no hay ninguna planta guardada, y el mismo enlace lleva a todo el mundo al mismo sitio.
+
 ## Juegos
 
 | Juego | De qué va |
@@ -85,6 +89,9 @@ src/
   zones/    registro de zonas y una carpeta por zona
     map/    mapa del centro comercial, desde el que se entra a todo
     arcade/ Extra Life: sala 3D (room/), menú y partidas (ui/)
+    elevator/ Ascensor infinito: plantas, trayecto y cabina
+      creatures/ sus habitantes, esculpidos por código: orcos, pulpos y caracoles
+      places/ los mundos a los que llega
     bedroom/ mi habitación: muebles, luces y objetos interactivos
       computer/ el ordenador: escritorio, ventanas y programas
       toys/ los peluches ganados: dónde se apoyan y cómo se arrastran

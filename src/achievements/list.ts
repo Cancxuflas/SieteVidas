@@ -11,6 +11,7 @@ export interface Achievement {
 export const FRIEND_PETS = 10;
 export const FAVORITE_PETS = 50;
 export const PINBALL_GOAL = 1_000_000;
+export const TRAVELER_FLOORS = 10;
 
 /** Para añadir un logro: descríbelo aquí y llama a `unlock` donde se consiga. */
 export const ACHIEVEMENTS = [
@@ -23,6 +24,9 @@ export const ACHIEVEMENTS = [
   { id: 'peluche', title: 'Buena zarpa', goal: 'Saca un peluche de La Zarpa.' },
   { id: 'coleccion', title: 'Colección completa', goal: 'Consigue los seis peluches distintos.' },
   { id: 'paseo', title: 'De puerta en puerta', goal: 'Visita todas las zonas abiertas.' },
+  { id: 'viajero', title: 'Se cierran las puertas', goal: `Pisa ${TRAVELER_FLOORS} plantas distintas en el ascensor.` },
+  { id: 'rarezas', title: 'Coleccionista de rarezas', goal: 'Encuentra las seis rarezas del ascensor.' },
+  { id: 'perdido', title: 'No encontrada', goal: 'Visita la planta 404.', clue: 'Hay un número de planta que todo programador conoce.' },
   { id: 'oscuras', title: 'A oscuras', goal: 'Apaga todas las luces de la habitación.' },
   { id: 'cotilla', title: 'Cotilla', goal: 'Abre todos los programas del ordenador.' },
   { id: 'amigo', title: 'Amigo de Derek', goal: `Acarícialo ${FRIEND_PETS} veces.` },

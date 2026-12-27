@@ -5,7 +5,7 @@ const lobby = (page: Page) => page.getByRole('navigation', { name: 'Juegos' });
 const places = (page: Page) => page.getByRole('navigation', { name: 'Zonas' });
 
 test('una dirección desconocida lleva al sitio más cercano que existe', async ({ page }) => {
-  for (const url of ['/', '/#/no-existe', '/#/cine']) {
+  for (const url of ['/', '/#/no-existe', '/#/biblioteca']) {
     await page.goto(url);
     await expect(places(page)).toBeVisible();
     await expect(page).toHaveURL(/\/(#\/)?$/);
@@ -45,10 +45,10 @@ test('se entra a la sala haciendo clic en su edificio', async ({ page }) => {
 test('el mapa se maneja con el teclado y avisa de lo que aún no abre', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.veil.on')).toHaveCount(0);
-  const cinema = places(page).getByRole('button', { name: 'Cine' });
-  await cinema.focus();
+  const library = places(page).getByRole('button', { name: 'Biblioteca' });
+  await library.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toHaveText('Cine: abrirá próximamente');
+  await expect(page.getByRole('status')).toHaveText('Biblioteca: abrirá próximamente');
   await expect(places(page)).toBeVisible();
   await places(page).getByRole('button', { name: 'Extra Life' }).focus();
   await page.keyboard.press('Enter');
